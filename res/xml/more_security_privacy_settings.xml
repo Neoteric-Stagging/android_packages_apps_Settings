@@ -258,6 +258,14 @@
         settings:controller="com.android.settings.security.HideDeveloperStatusPreferenceController" />
 
     <Preference
+        android:order="93"
+        android:key="hide_accessibility_status_settings"
+        android:title="@string/hide_accessibility_status_title"
+        android:summary="@string/hide_accessibility_status_summary"
+        android:fragment="com.android.settings.security.HideAccessibilityStatusSettings"
+        settings:controller="com.android.settings.security.HideAccessibilityStatusPreferenceController" />
+
+    <Preference
         android:order="95"
         android:key="hide_applist_setting"
         android:title="@string/hide_applist_title"

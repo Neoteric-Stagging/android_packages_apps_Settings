@@ -32,6 +32,10 @@
     <string name="hide_developer_status_title">隐藏开发者模式状态</string>
     <string name="hide_developer_status_summary">对应用程序隐藏系统的“开发者选项”状态</string>
 
+    <!-- Hide accessibility status -->
+    <string name="hide_accessibility_status_title">隐藏无障碍状态</string>
+    <string name="hide_accessibility_status_summary">对应用程序隐藏系统的“无障碍”状态</string>
+
     <!-- Hide applist -->
     <string name="hide_applist_title">隐藏应用列表</string>
     <string name="hide_applist_summary">防止其他应用检测应用安装列表</string>
