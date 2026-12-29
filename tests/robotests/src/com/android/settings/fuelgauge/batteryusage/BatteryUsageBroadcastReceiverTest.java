@@ -27,11 +27,15 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.BatteryManager;
+import android.os.Bundle;
 import android.os.SystemClock;
 import android.os.UserManager;
 import android.text.format.DateUtils;
 
+import com.android.internal.lineage.health.HealthInterface;
 import com.android.settings.testutils.FakeFeatureFactory;
+
+import java.util.ArrayList;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -164,6 +168,58 @@ public final class BatteryUsageBroadcastReceiverTest {
                 mContext, new Intent(Intent.ACTION_BATTERY_LEVEL_CHANGED));
 
         assertThat(mBatteryUsageBroadcastReceiver.mFetchBatteryUsageData).isTrue();
+        assertSharedPreferences(Intent.ACTION_BATTERY_LEVEL_CHANGED);
+    }
+
+    @Test
+    public void onReceive_aospChargingLimitReached_fetchUsageData() {
+        when(mFakeFeatureFactory.powerUsageFeatureProvider.getFullChargeIntentAction())
+                .thenReturn(Intent.ACTION_BATTERY_LEVEL_CHANGED);
+        when(mFakeFeatureFactory.powerUsageFeatureProvider.delayHourlyJobWhenBooting())
+                .thenReturn(false);
+        doReturn(getBatteryIntent(/* level= */ 80, BatteryManager.BATTERY_STATUS_NOT_CHARGING))
+                .when(mContext)
+                .registerReceiver(any(), any());
+
+        final Bundle event = new Bundle();
+        event.putInt(BatteryManager.EXTRA_LEVEL, 80);
+        event.putInt(BatteryManager.EXTRA_SCALE, 100);
+        event.putInt(BatteryManager.EXTRA_STATUS, BatteryManager.BATTERY_STATUS_NOT_CHARGING);
+        event.putBoolean(HealthInterface.EXTRA_CHARGING_LIMIT_REACHED, true);
+        final ArrayList<Bundle> events = new ArrayList<>();
+        events.add(event);
+        final Intent intent = new Intent(Intent.ACTION_BATTERY_LEVEL_CHANGED);
+        intent.putParcelableArrayListExtra(BatteryManager.EXTRA_EVENTS, events);
+
+        mBatteryUsageBroadcastReceiver.onReceive(mContext, intent);
+
+        assertThat(mBatteryUsageBroadcastReceiver.mFetchBatteryUsageData).isTrue();
+        assertSharedPreferences(Intent.ACTION_BATTERY_LEVEL_CHANGED);
+    }
+
+    @Test
+    public void onReceive_aospDischargingAtChargingLimit_notFetchUsageData() {
+        when(mFakeFeatureFactory.powerUsageFeatureProvider.getFullChargeIntentAction())
+                .thenReturn(Intent.ACTION_BATTERY_LEVEL_CHANGED);
+        when(mFakeFeatureFactory.powerUsageFeatureProvider.delayHourlyJobWhenBooting())
+                .thenReturn(false);
+        doReturn(getBatteryIntent(/* level= */ 80, BatteryManager.BATTERY_STATUS_DISCHARGING))
+                .when(mContext)
+                .registerReceiver(any(), any());
+
+        final Bundle event = new Bundle();
+        event.putInt(BatteryManager.EXTRA_LEVEL, 80);
+        event.putInt(BatteryManager.EXTRA_SCALE, 100);
+        event.putInt(BatteryManager.EXTRA_STATUS, BatteryManager.BATTERY_STATUS_DISCHARGING);
+        event.putBoolean(HealthInterface.EXTRA_CHARGING_LIMIT_REACHED, false);
+        final ArrayList<Bundle> events = new ArrayList<>();
+        events.add(event);
+        final Intent intent = new Intent(Intent.ACTION_BATTERY_LEVEL_CHANGED);
+        intent.putParcelableArrayListExtra(BatteryManager.EXTRA_EVENTS, events);
+
+        mBatteryUsageBroadcastReceiver.onReceive(mContext, intent);
+
+        assertThat(mBatteryUsageBroadcastReceiver.mFetchBatteryUsageData).isFalse();
         assertSharedPreferences(Intent.ACTION_BATTERY_LEVEL_CHANGED);
     }
 

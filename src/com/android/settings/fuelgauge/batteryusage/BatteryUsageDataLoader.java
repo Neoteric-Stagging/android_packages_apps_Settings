@@ -20,6 +20,7 @@ import static com.android.settings.fuelgauge.utils.LifecycleAwareExecutorFactory
 
 import android.app.usage.UsageEvents;
 import android.content.Context;
+import android.content.Intent;
 import android.os.AsyncTask;
 import android.os.BatteryUsageStats;
 import android.util.Log;
@@ -28,9 +29,11 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 
 import com.android.settings.fuelgauge.BatteryUsageHistoricalLogEntry.Action;
+import com.android.settings.fuelgauge.BatteryUtils;
 import com.android.settings.fuelgauge.PowerUsageFeatureProvider;
 import com.android.settings.fuelgauge.batteryusage.bugreport.BatteryUsageLogUtils;
 import com.android.settings.overlay.FeatureFactory;
+import com.android.settingslib.fuelgauge.BatteryStatus;
 
 import java.io.IOException;
 import java.util.List;
@@ -87,11 +90,15 @@ public final class BatteryUsageDataLoader {
             final long elapsedTime = System.currentTimeMillis() - currentTime;
             Log.d(TAG, String.format("getBatteryUsageStats() in %d/ms", elapsedTime));
             if (isFullChargeStart) {
+                final Intent batteryIntent = BatteryUtils.getBatteryIntent(context);
+                final int batteryLevel = BatteryStatus.getBatteryLevel(batteryIntent);
+                final int fullChargeLevel =
+                        batteryLevel != BatteryStatus.BATTERY_LEVEL_UNKNOWN ? batteryLevel : 100;
                 DatabaseUtils.recordDateTime(context, DatabaseUtils.KEY_LAST_LOAD_FULL_CHARGE_TIME);
                 DatabaseUtils.sendBatteryEventData(
                         context,
                         ConvertUtils.convertToBatteryEvent(
-                                currentTime, BatteryEventType.FULL_CHARGED, 100));
+                                currentTime, BatteryEventType.FULL_CHARGED, fullChargeLevel));
                 DatabaseUtils.removeDismissedPowerAnomalyKeys(context);
             }
 

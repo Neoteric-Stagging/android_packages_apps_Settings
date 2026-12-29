@@ -28,6 +28,7 @@ import android.util.Log;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 
+import com.android.internal.lineage.health.HealthInterface;
 import com.android.settings.fuelgauge.BatteryUtils;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settingslib.fuelgauge.BatteryStatus;
@@ -173,6 +174,9 @@ public final class BatteryUsageBroadcastReceiver extends BroadcastReceiver {
         for (Bundle event : events) {
             if (event == null) {
                 continue;
+            }
+            if (event.getBoolean(HealthInterface.EXTRA_CHARGING_LIMIT_REACHED, false)) {
+                return true;
             }
             final int status =
                     event.getInt(
