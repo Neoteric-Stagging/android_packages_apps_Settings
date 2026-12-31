@@ -312,6 +312,18 @@
     <string name="always_on_display_schedule_mixed_sunset">Turns on from sunset till a time</string>
     <string name="always_on_display_schedule_mixed_sunrise">Turns on from a time till sunrise</string>
 
+    <!-- NowBar -->
+    <string name="now_bar_title">NowBar</string>
+    <string name="now_bar_summary">Live activities, media and events at the top of the screen</string>
+    <string name="now_bar_enable">Use NowBar</string>
+    <string name="now_bar_media_title">Media</string>
+    <string name="now_bar_media_summary">Show what\u2019s playing, with playback controls</string>
+    <string name="now_bar_notifications_title">Notification glances</string>
+    <string name="now_bar_notifications_summary">Briefly show new notifications that don\u2019t pop on screen. Not available while the ticker is on.</string>
+    <string name="now_bar_system_events_title">Device events</string>
+    <string name="now_bar_system_events_summary">Show charging, connected devices, ringer mode and flashlight</string>
+    <string name="now_bar_footer">Tap or pull down to expand. Swipe sideways to switch between activities, swipe up to hide one, or touch and hold to open its app.</string>
+
     <!-- Status Bar Ticker -->
     <string name="ticker_screen_title">Ticker</string>
     <string name="ticker_screen_summary">Show notifications ticker-style in status bar</string>

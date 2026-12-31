@@ -194,6 +194,14 @@
             settings:controller="com.android.settings.system.ShadePanelsPreferenceController"/>
 
         <com.android.settingslib.PrimarySwitchPreference
+            android:key="now_bar_enabled"
+            android:title="@string/now_bar_title"
+            android:summary="@string/now_bar_summary"
+            android:fragment="com.android.settings.notification.NowBarSettings"
+            android:defaultValue="true"
+            settings:controller="com.android.settings.notification.NowBarPreferenceController" />
+
+        <com.android.settingslib.PrimarySwitchPreference
             android:key="edge_light_enabled"
             android:title="@string/edge_light_title"
             android:summary="@string/edge_light_intro_text"

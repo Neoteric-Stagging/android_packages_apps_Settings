@@ -306,6 +306,18 @@
     <string name="always_on_display_schedule_mixed_sunset">在日落到某个时间期间开启</string>
     <string name="always_on_display_schedule_mixed_sunrise">在某个时间到日出期间开启</string>
 
+    <!-- NowBar -->
+    <string name="now_bar_title">NowBar</string>
+    <string name="now_bar_summary">在屏幕顶部显示实时活动、媒体和设备事件</string>
+    <string name="now_bar_enable">启用 NowBar</string>
+    <string name="now_bar_media_title">媒体</string>
+    <string name="now_bar_media_summary">显示正在播放的内容及播放控件</string>
+    <string name="now_bar_notifications_title">通知速览</string>
+    <string name="now_bar_notifications_summary">短暂显示未弹出横幅的新通知。启用状态栏通知时不可用。</string>
+    <string name="now_bar_system_events_title">设备事件</string>
+    <string name="now_bar_system_events_summary">显示充电、已连接设备、响铃模式和手电筒</string>
+    <string name="now_bar_footer">点按或下拉即可展开。左右滑动可切换活动，上滑可隐藏，长按可打开对应应用。</string>
+
     <!-- Status Bar Ticker -->
     <string name="ticker_screen_title">状态栏通知</string>
     <string name="ticker_screen_summary">在状态栏以文本形式显示通知内容</string>

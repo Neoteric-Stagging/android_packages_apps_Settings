@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Neoteric OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+    android:title="@string/now_bar_title">
+
+    <org.neoteric.preference.SystemSettingMainSwitchPreference
+        android:key="now_bar_enabled"
+        android:title="@string/now_bar_enable"
+        android:defaultValue="true" />
+
+    <org.neoteric.preference.SystemSettingSwitchPreference
+        android:key="now_bar_media"
+        android:title="@string/now_bar_media_title"
+        android:summary="@string/now_bar_media_summary"
+        android:dependency="now_bar_enabled"
+        android:defaultValue="true" />
+
+    <org.neoteric.preference.SystemSettingSwitchPreference
+        android:key="now_bar_notifications"
+        android:title="@string/now_bar_notifications_title"
+        android:summary="@string/now_bar_notifications_summary"
+        android:dependency="now_bar_enabled"
+        android:defaultValue="true" />
+
+    <org.neoteric.preference.SystemSettingSwitchPreference
+        android:key="now_bar_system_events"
+        android:title="@string/now_bar_system_events_title"
+        android:summary="@string/now_bar_system_events_summary"
+        android:dependency="now_bar_enabled"
+        android:defaultValue="true" />
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="now_bar_footer"
+        android:title="@string/now_bar_footer"
+        android:selectable="false"
+        settings:searchable="false" />
+</PreferenceScreen>
