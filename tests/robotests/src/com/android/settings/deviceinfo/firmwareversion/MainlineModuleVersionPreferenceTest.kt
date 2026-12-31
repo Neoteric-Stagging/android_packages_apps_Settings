@@ -69,9 +69,9 @@ class MainlineModuleVersionPreferenceTest {
     }
 
     @Test
-    fun isAvailable_hasMainlineModulePackageInfo_available() {
+    fun isAvailable_hasMainlineModulePackageInfo_unavailable() {
         createMocks("test.provider", "test version 123")
-        assertThat(mainlineModuleVersionPreference.isAvailable(context)).isTrue()
+        assertThat(mainlineModuleVersionPreference.isAvailable(context)).isFalse()
     }
 
     @Test

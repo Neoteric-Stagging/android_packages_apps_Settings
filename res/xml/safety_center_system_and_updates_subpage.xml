@@ -38,14 +38,6 @@
         settings:profile="personal_profile" />
 
     <com.android.settingslib.safetycenter.SafetySourcePreference
-        android:key="system_component_update"
-        android:order="40"
-        settings:controller="com.android.settings.safetycenter.ui.SafetySourcePreferenceController"
-        settings:keywords="@string/safety_center_system_component_update_search_terms"
-        settings:safetySource="@string/config_safety_center_system_component_update_source_id"
-        settings:profile="personal_profile" />
-
-    <com.android.settingslib.safetycenter.SafetySourcePreference
         android:key="backup"
         android:order="50"
         settings:controller="com.android.settings.safetycenter.ui.SafetySourcePreferenceController"
